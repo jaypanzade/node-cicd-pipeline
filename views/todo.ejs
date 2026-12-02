@@ -1,111 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Todo List APP test</title>
-        <style>
-            body {
-                font-family: Arial, sans-serif;
-                background-color: #f4f4f4;
-                color: #333;
-                margin: 0;
-                padding: 0;
-            }
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jay Panzade — Automated Jenkins CI/CD Todo App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-            h1 {
-                background-color: #4CAF50;
-                color: white;
-                margin: 0;
-                padding: 20px;
-                text-align: center;
-            }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
 
-            ul {
-                list-style: none;
-                padding: 0;
-            }
+        .welcome-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0d9488 100%);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+        }
 
-            ul li {
-                background: #fff;
-                border: 1px solid #ddd;
-                margin-bottom: 10px;
-                padding: 10px;
-                position: relative;
-            }
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
 
-            ul li a {
-                color: #333;
-                text-decoration: none;
-                font-weight: bold;
-            }
+        .welcome-banner h1 {
+            margin: 0 0 8px 0;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
 
-            ul li a:hover {
-                color: #4CAF50;
-            }
+        .welcome-banner p {
+            margin: 0 auto;
+            max-width: 660px;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #e2e8f0;
+        }
 
-            .delete-btn {
-                color: red;
-                position: absolute;
-                right: 10px;
-                top: 10px;
-            }
+        .container {
+            max-width: 720px;
+            margin: 28px auto 48px auto;
+            padding: 0 16px;
+        }
 
-            .edit-btn {
-                color: #FFC107;
-                position: absolute;
-                right: 40px;
-                top: 10px;
-            }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 14px 0;
+        }
 
-            form {
-                background: #fff;
-                padding: 20px;
-                margin-top: 20px;
-            }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
-            label {
-                display: block;
-                margin-bottom: 10px;
-            }
+        ul li {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0d9488;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 14px 80px 14px 16px;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            word-break: break-word;
+        }
 
-            input[type="text"] {
-                width: 100%;
-                padding: 10px;
-                margin-bottom: 10px;
-                border: 1px solid #ddd;
-            }
+        ul li a {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 600;
+        }
 
-            input[type="submit"] {
-                background-color: #4CAF50;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                cursor: pointer;
-            }
+        ul li a:hover {
+            color: #0d9488;
+        }
 
-            input[type="submit"]:hover {
-                background-color: #45a049;
-            }
-        </style>
-    </head>
+        .delete-btn {
+            color: #dc2626;
+            font-weight: 700;
+            text-decoration: none;
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 4px 6px;
+        }
 
-    <body>
-        <h1>Hello Junoon Batch 8 (Jenkins), Write your plan on Learning Jenkins</h1>
-        <ul>
-            <% todolist.forEach(function(todo, index) { %>
-            <li>
-                <a href="/todo/delete/<%= index %>" class="delete-btn">✘</a>
-                <a href="/todo/<%= index %>" class="edit-btn">✎</a>
-                <%- todo %>
-            </li>
-            <% }); %>
-        </ul>
+        .delete-btn:hover {
+            color: #991b1b;
+        }
 
-        <form action="/todo/add/" method="post">
-            <p>
-                <label for="newtodo">What should I do?</label>
-                <input type="text" name="newtodo" id="newtodo" autofocus />
-                <input type="submit" value="Add" />
-            </p>
-        </form>
-    </body>
-</html>
+        .edit-btn {
+            color: #d97706;
+            font-weight: 700;
+            text-decoration: none;
+            position: absolute;
+            right: 44px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 4px 6px;
+        }
+
+        .edit-btn:hover {
+            color: #b45309;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        form {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 22px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 11px 12px;
+            margin-bottom: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        input[type="submit"] {
+            background-color: #0d9488;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
