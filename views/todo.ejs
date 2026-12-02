@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jay Panzade — Automated Jenkins CI/CD Todo App</title>
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -175,3 +175,56 @@
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0f766e;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 28px;
+        }
+    </style>
+</head>
+<body>
+    <header class="welcome-banner">
+        <div class="badge">Automated Jenkins CI/CD Pipeline</div>
+        <h1>Welcome — Built &amp; Deployed by Jay Panzade</h1>
+        <p>
+            This Node.js Todo application is running live through an automated Jenkins CI/CD pipeline.
+            Add, edit, or remove tasks below to test the deployment.
+        </p>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Your Tasks</h2>
+
+        <% if (todolist && todolist.length > 0) { %>
+            <ul>
+                <% todolist.forEach(function(todo, index) { %>
+                <li>
+                    <%- todo %>
+                    <a href="/todo/<%= index %>" class="edit-btn" title="Edit task">✎</a>
+                    <a href="/todo/delete/<%= index %>" class="delete-btn" title="Delete task">✘</a>
+                </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <div class="empty-state">No tasks yet. Add your first task below.</div>
+        <% } %>
+
+        <form action="/todo/add/" method="post">
+            <label for="newtodo">What should I do?</label>
+            <input type="text" name="newtodo" id="newtodo" placeholder="Enter a new task..." autofocus required />
+            <input type="submit" value="Add Task" />
+        </form>
+
+        <footer class="footer-note">
+            Maintained by Jay Panzade &bull; Automated CI/CD with Jenkins
+        </footer>
+    </main>
+</body>
+</html>
